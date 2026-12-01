@@ -1,0 +1,15 @@
+{
+  "appId": "cl.bomberospuentealto.checkcarro",
+  "appName": "CheckCarro Bomberos",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#B71C1C"
+    }
+  }
+}

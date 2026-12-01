@@ -1,0 +1,30 @@
+{
+  "name": "checkcarro-bomberos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CheckCarro Bomberos: inspección preoperacional estandarizada del material mayor (Bomberos de Puente Alto · R1 · Grupo 2 · INACAP)",
+  "scripts": {
+    "test": "node --test tests/logic.test.cjs",
+    "checklists": "node scripts/build-checklists.mjs",
+    "prepare-web": "node scripts/prepare-web.mjs",
+    "android:add": "node -e \"require('fs').existsSync('android')||require('child_process').execSync('npx cap add android',{stdio:'inherit'})\"",
+    "android:patch": "node scripts/patch-android.mjs",
+    "android:sync": "npm run prepare-web && npx cap sync android",
+    "apk": "npm run android:add && npm run android:patch && npm run android:sync && cd android && ./gradlew assembleDebug",
+    "serve": "npx http-server www -p 8080 -c-1"
+  },
+  "dependencies": {
+    "@capacitor-mlkit/barcode-scanning": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/haptics": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0",
+    "@capacitor/network": "^7.0.0",
+    "@capacitor/share": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
