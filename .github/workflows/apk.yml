@@ -1,0 +1,34 @@
+ - name: Instalar dependencias
+        run: npm install
+
+      - name: Pruebas unitarias (semáforo, rachas, RolloverManager)
+        run: npm test
+
+      - name: Crear y ajustar el proyecto Android
+        run: |
+          npm run android:add
+          npm run android:patch
+          npm run android:sync
+
+      - name: Compilar APK (debug)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Renombrar APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk CheckCarro-Bomberos.apk
+
+      - name: Guardar APK como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: CheckCarro-Bomberos-APK
+          path: CheckCarro-Bomberos.apk
+
+      - name: Publicar en "Releases" (descarga directa desde el teléfono)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: CheckCarro Bomberos v1.0.${{ github.run_number }}
+          body: APK de prueba (debug). Descárgalo desde el teléfono e instálalo permitiendo "orígenes desconocidos".
+          files: CheckCarro-Bomberos.apk
