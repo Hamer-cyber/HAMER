@@ -1,4 +1,35 @@
- - name: Instalar dependencias
+name: Compilar APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: SDK de Android
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar dependencias
         run: npm install
 
       - name: Pruebas unitarias (semáforo, rachas, RolloverManager)
